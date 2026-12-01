@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6D2233">
 <title>Mis XV · Mía — 8 de enero de 2027</title>
-<meta name="description" content="Te espero el viernes 8 de enero de 2027, 21:30 hs, en Salón Gole Club Eventos.">
+<meta name="description" content="Te espero el viernes 8 de enero de 2027, 21:30 hs, en Salón Golf Club Eventos.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mis XV · Mía">
-<meta property="og:description" content="Viernes 8 de enero de 2027 · 21:30 hs · Salón Gole Club Eventos">
+<meta property="og:description" content="Viernes 8 de enero de 2027 · 21:30 hs · Salón Golf Club Eventos">
 <meta property="og:image" content="https://diegoflorio08.github.io/mis-xv-mia/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -257,7 +257,7 @@
     gap:.9rem;
     align-items:flex-start;
     text-align:left;
-    padding:.75rem 0;
+    padding:.6rem 0;
     border-bottom:1px dashed rgba(109,34,51,.14);
   }
   .dato:last-of-type{border-bottom:0}
@@ -272,15 +272,19 @@
   .dato .txt strong{
     display:block;
     font-weight:500;
-    font-size:1.05rem;
+    font-size:1.18rem;
     color:var(--borgona);
     letter-spacing:.02em;
   }
   .dato .txt span{
-    font-size:.92rem;
+    display:block;
+    font-size:1rem;
     color:#5F4742;
     line-height:1.4;
   }
+  .dato .txt span + span{margin-top:.1rem}
+  .dato.fecha .txt strong{font-size:1.34rem}
+  .dato.fecha .txt span{font-size:1.06rem;color:var(--borgona)}
 
   /* ---------- BOTONES ---------- */
   .botones{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.5rem}
@@ -347,7 +351,7 @@
   details.mapa{
     width:100%;
     max-width:430px;
-    margin-top:1rem;
+    margin-top:.85rem;
     text-align:left;
   }
   details.mapa summary{
@@ -363,7 +367,7 @@
   details.mapa summary::-webkit-details-marker{display:none}
   details.mapa iframe{
     width:100%;
-    height:280px;
+    height:190px;
     border:1px solid rgba(201,162,39,.35);
     border-radius:14px;
     margin-top:.4rem;
@@ -691,13 +695,17 @@
   <div class="reveal">
     <p class="titulo">Cuándo y dónde</p>
     <div class="tarjeta">
-      <div class="dato">
+      <div class="dato fecha">
         <div class="ico">✦</div>
         <div class="txt"><strong>Viernes 8 de enero de 2027</strong><span>21:30 hs</span></div>
       </div>
       <div class="dato">
         <div class="ico">✦</div>
-        <div class="txt"><strong>Salón Gole Club Eventos</strong><span>Camino de Cintura 9051 · 9 de Abril</span></div>
+        <div class="txt"><strong>Salón Golf Club Eventos</strong><span>Salón Blanco</span><span>Camino de Cintura 9051 · 9 de Abril</span></div>
+      </div>
+      <div class="dato">
+        <div class="ico">✦</div>
+        <div class="txt"><strong>Estacionamiento incluido</strong></div>
       </div>
       <div class="dato">
         <div class="ico">✦</div>
@@ -706,8 +714,8 @@
       <div class="botones">
         <a class="btn solido" id="maps" href="#" target="_blank" rel="noopener">Ver ubicación</a>
       </div>
-      <details class="mapa">
-        <summary>Ver el mapa acá</summary>
+      <details class="mapa" open>
+        <summary>Mapa del salón</summary>
         <iframe title="Mapa del salón" id="mapaFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </details>
     </div>
@@ -815,7 +823,7 @@
   /* ---------- datos del evento ---------- */
   var EVENTO = {
     inicio: "2027-01-08T21:30:00-03:00",
-    lugar: "Salón Gole Club Eventos, Camino de Cintura 9051, 9 de Abril, Buenos Aires",
+    lugar: "Salón Golf Club Eventos, Camino de Cintura 9051, 9 de Abril, Buenos Aires",
     titulo: "Mis XV · Mía",
     alias: "mia.florio19"
   };

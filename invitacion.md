@@ -15,7 +15,7 @@ Proyecto personal de Dafcom (no relacionado con SuitESTENSA).
 | Festejada | Mía Florio |
 | Fecha | viernes 8 de enero de 2027 |
 | Hora | 21:30 hs |
-| Lugar | Salón Gole Club Eventos — Camino de Cintura 9051, 9 de Abril |
+| Lugar | Salón Golf Club Eventos, Salón Blanco — Camino de Cintura 9051, 9 de Abril (estacionamiento incluido) |
 | Dress code | Elegante (rosa y dorado reservados para la quinceañera) |
 | Alias regalo | `mia.florio19` · a nombre de Mia Florio · cuenta Mercadopago |
 
@@ -36,7 +36,7 @@ Sin usar (restos de la versión con recortes de ramas, se pueden borrar): `asset
 
 1. **Portada** — MIS XV AÑOS / Mía / frase / fecha.
 2. **Contador** — días, horas, min, seg hasta `2027-01-08T21:30:00-03:00`, mini calendario de enero 2027 con el día 8 marcado (se arma por JS desde la fecha del evento) + botón que descarga un `.ics`.
-3. **Cuándo y dónde** — datos + botón a Google Maps + mapa embebido plegable.
+3. **Cuándo y dónde** — fecha y hora (en grande), salón + Salón Blanco + dirección, estacionamiento incluido, puntualidad, botón a Google Maps y mapa embebido **abierto por defecto** (190 px de alto para que entre en la hoja).
 4. **Dress code** — leyenda de colores reservados + dos círculos (rosa `#E0BBC4`, dorado `#BE9849`).
 5. **Confirmación de asistencia** — formulario que envía por WhatsApp.
 6. **Regalo** — texto del sobre + desplegable con alias / a nombre de / cuenta y botón *Copiar alias*. Alias a 1.42 rem y datos a 1.18 rem para que se lean bien.
