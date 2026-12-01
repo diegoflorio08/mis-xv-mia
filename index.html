@@ -358,10 +358,10 @@
     font-size:clamp(1.9rem,8.6vw,2.7rem);
     line-height:1.25;
     color:var(--rosa);
-    margin:0 0 .9em;
+    margin:0 auto .9em;
     max-width:16ch;
   }
-  .sub-final{font-style:italic;color:#7a6660;font-size:1.02rem;margin:.2em 0 0;max-width:26ch}
+  .sub-final{font-style:italic;color:#7a6660;font-size:1.02rem;margin:.2em auto 0;max-width:26ch;text-align:center}
 
 
   /* ---------- FORMULARIO DE ASISTENCIA ---------- */
@@ -519,6 +519,73 @@
   .color.dorado{background:radial-gradient(circle at 32% 26%,#F8E7B8,#D9B45E 62%,#B07F32)}
   @media (prefers-reduced-motion:reduce){ .brillo{animation:none;opacity:.35} }
 
+
+  /* ---------- DATOS PARA TRANSFERIR (desplegable) ---------- */
+  .regalo-datos{width:100%;max-width:340px;margin:1.5rem auto 0;text-align:center}
+  .regalo-datos summary{
+    list-style:none;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    font-size:.74rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--borgona);
+    border:1px solid var(--borgona);
+    border-radius:999px;
+    padding:.85em 1.3em;
+    background:transparent;
+    transition:background .25s,color .25s;
+  }
+  .regalo-datos summary::-webkit-details-marker{display:none}
+  .regalo-datos summary:hover{background:var(--borgona);color:#fff}
+  .regalo-datos summary::after{
+    content:"";
+    width:.42em;height:.42em;
+    border-right:1.5px solid currentColor;
+    border-bottom:1.5px solid currentColor;
+    transform:rotate(45deg) translateY(-.1em);
+    transition:transform .25s;
+  }
+  .regalo-datos[open] summary::after{transform:rotate(225deg) translateY(-.1em)}
+  .datos-lista{
+    margin-top:.9rem;
+    padding:.9rem 1.1rem;
+    background:#fff;
+    border:1px solid rgba(190,152,73,.4);
+    border-radius:14px;
+    box-shadow:var(--sombra);
+    text-align:left;
+    animation:despliega .35s ease;
+  }
+  @keyframes despliega{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .datos-lista .fila{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:.8rem;
+    padding:.5rem 0;
+    border-bottom:1px dashed rgba(106,74,62,.16);
+  }
+  .datos-lista .fila:last-child{border-bottom:0}
+  .datos-lista .fila span{
+    font-size:.62rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:#9a7b74;
+    flex:0 0 auto;
+  }
+  .datos-lista .fila b{
+    font-weight:500;
+    font-size:1rem;
+    color:var(--borgona);
+    text-align:right;
+    word-break:break-word;
+  }
+  .regalo-datos .btn{margin-top:.9rem}
+  .regalo-datos .aviso{text-align:center}
+
   /* animación de aparición */
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .reveal.vis{opacity:1;transform:none}
@@ -667,10 +734,17 @@
     <p class="frase-final">Festejar juntos es el mejor regalo…</p>
     <p class="destacado">Si además deseas igual<br>hacerme un presente</p>
     <p class="sub-final">Te dejo mi alias para mayor comodidad</p>
-    <div class="alias"><b id="alias">mia.florio19</b></div>
-    <div class="aviso" id="aviso">Alias copiado ✓</div>
-    <div class="botones">
-      <button class="btn chico" id="copiar" type="button">Copiar alias</button>
+    <div class="regalo-datos">
+      <details>
+        <summary>Ver alias y datos</summary>
+        <div class="datos-lista">
+          <div class="fila"><span>Alias</span><b id="alias">mia.florio19</b></div>
+          <div class="fila"><span>A nombre de</span><b>Mia Florio</b></div>
+          <div class="fila"><span>Cuenta</span><b>Mercadopago</b></div>
+        </div>
+        <button class="btn chico" id="copiar" type="button">Copiar alias</button>
+        <div class="aviso" id="aviso">Alias copiado ✓</div>
+      </details>
     </div>
   </div>
 </section>
