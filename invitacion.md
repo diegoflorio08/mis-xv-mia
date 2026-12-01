@@ -26,7 +26,7 @@ index.html            todo el sitio (HTML + CSS + JS, sin librerías)
 og.jpg                1200x630, miniatura que muestra WhatsApp al compartir
 assets/cerezo.webp     plantilla de flores (fondo de cada hoja) 38 KB
 assets/si-supieras.mp3 Si supieras · 4:47 · 96 kbps · 3,3 MB
-assets/mia1.webp      retrato de Mía, 1000x1333, 257 KB
+assets/mia2.webp      retrato de Mía, 1000x1333, 308 KB
 assets/invitacion_mia_15.png   tarjeta original (referencia, 980 KB)
 assets/sobre_virtual_mia.png   sobre original (referencia, 709 KB)
 .nojekyll             evita el procesado Jekyll de GitHub Pages
@@ -37,7 +37,7 @@ Sin usar (restos de la versión con recortes de ramas, se pueden borrar): `asset
 ## Estructura (8 pantallas, scroll por secciones)
 
 1. **Portada** — MIS XV AÑOS / Mía / frase / fecha.
-1b. **Foto** — retrato de Mía en un marco dorado; la imagen se achica sola para entrar en la pantalla (máx. 62 % del alto).
+1b. **Foto** — retrato de Mía sin marco, con los bordes difuminados hacia el fondo de flores (`mask-image` radial); se achica sola para entrar en la pantalla (máx. 70 % del alto).
 2. **Contador** — días, horas, min, seg hasta `2027-01-08T21:30:00-03:00`, mini calendario de enero 2027 con el día 8 marcado (se arma por JS desde la fecha del evento) + botón que descarga un `.ics`.
 3. **Cuándo y dónde** — fecha y hora (en grande), salón + Salón Blanco + dirección, estacionamiento incluido, puntualidad, botón a Google Maps y mapa embebido **abierto por defecto** (190 px de alto para que entre en la hoja).
 4. **Dress code** — leyenda de colores reservados + dos círculos (rosa `#E0BBC4`, dorado `#BE9849`).

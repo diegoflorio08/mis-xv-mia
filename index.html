@@ -122,19 +122,15 @@
   }
 
   /* ---------- FOTO ---------- */
-  .foto-marco{
+  .foto-difusa{
     margin:0;
-    padding:10px;
-    background:rgba(255,255,255,.62);
-    border:1px solid rgba(201,162,39,.45);
-    box-shadow:var(--sombra);
-  }
-  .foto-marco img{
     display:block;
     width:auto;
     height:auto;
-    max-width:min(400px,84vw);
-    max-height:62svh;
+    max-width:min(460px,96vw);
+    max-height:70svh;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 50%,rgba(0,0,0,.72) 72%,transparent 96%);
+    mask-image:radial-gradient(ellipse at 50% 50%,#000 50%,rgba(0,0,0,.72) 72%,transparent 96%);
   }
   .sobre-titulo{
     font-size:.78rem;
@@ -721,9 +717,7 @@
 <section class="seccion">
   <div class="brillos" aria-hidden="true"></div>
   <div class="jardin" aria-hidden="true"></div>
-  <figure class="foto-marco reveal">
-    <img src="assets/mia1.webp" alt="Mía" width="1000" height="1333" loading="lazy">
-  </figure>
+  <img class="foto-difusa reveal" src="assets/mia2.webp" alt="Mía" width="1000" height="1333" loading="lazy">
 </section>
 
 <!-- 2. CONTADOR -->
