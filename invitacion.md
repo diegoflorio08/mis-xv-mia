@@ -25,7 +25,7 @@ Proyecto personal de Dafcom (no relacionado con SuitESTENSA).
 index.html            todo el sitio (HTML + CSS + JS, sin librerías)
 og.jpg                1200x630, miniatura que muestra WhatsApp al compartir
 assets/cerezo.webp     plantilla de flores (fondo de cada hoja) 38 KB
-assets/musica.mp3      Somewhere over the Rainbow · 3:47 · 96 kbps · 2,7 MB
+assets/si-supieras.mp3 Si supieras · 4:47 · 96 kbps · 3,3 MB
 assets/invitacion_mia_15.png   tarjeta original (referencia, 980 KB)
 assets/sobre_virtual_mia.png   sobre original (referencia, 709 KB)
 .nojekyll             evita el procesado Jekyll de GitHub Pages
@@ -67,7 +67,7 @@ Buscar esa línea en `index.html` (bloque `<script>` del final) para cambiar el 
 
 ## Música
 
-- `assets/musica.mp3` — *Somewhere over the Rainbow* (Israel Kamakawiwo'ole), 3:47, 96 kbps, 2,7 MB. Normalizado a −16 LUFS, fundido de entrada de 1,5 s y de salida de 5 s.
+- `assets/si-supieras.mp3` — *Si supieras*, 4:47, 96 kbps, 3,3 MB. Normalizado a −16 LUFS, fundido de entrada de 1,5 s y de salida de 5 s.
 - Botón ♫ fijo arriba a la derecha (`.musica`, 44 px). En escritorio queda dentro de la columna del celular, no pegado al borde de la pantalla.
 - Los navegadores no dejan que suene sola: el código la intenta al cargar y, si la bloquean, arranca con el **primer toque** en cualquier parte de la página. El botón pausa/reanuda, y cuando el tema termina no vuelve a arrancar solo.
 - Volumen inicial 0,6. El ícono late suavemente mientras suena (se desactiva con `prefers-reduced-motion`).
