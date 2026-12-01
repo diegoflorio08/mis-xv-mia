@@ -39,7 +39,7 @@ Sin usar (restos de la versión con recortes de ramas, se pueden borrar): `asset
 3. **Cuándo y dónde** — fecha y hora (en grande), salón + Salón Blanco + dirección, estacionamiento incluido, puntualidad, botón a Google Maps y mapa embebido **abierto por defecto** (190 px de alto para que entre en la hoja).
 4. **Dress code** — leyenda de colores reservados + dos círculos (rosa `#E0BBC4`, dorado `#BE9849`).
 5. **Confirmación de asistencia** — formulario que envía por WhatsApp.
-6. **Regalo** — texto del sobre (*Si además deseas hacerme un presente, te dejo mi alias para mayor comodidad.*, en un solo bloque a 38 px, algo menor que la leyenda en script de 43 px) + desplegable con alias / a nombre de / cuenta y botón *Copiar alias*. Alias a 1.42 rem y datos a 1.18 rem para que se lean bien.
+6. **Regalo** — texto del sobre (*Si además deseas hacerme un presente, te dejo mi alias para mayor comodidad.*, en un solo bloque a 32,5 px, bastante menor que la leyenda en script de 43 px) + desplegable con alias / a nombre de / cuenta y botón *Copiar alias*. Alias a 1.42 rem y datos a 1.18 rem para que se lean bien.
 7. **Cierre** — fondo marrón con el nombre.
 
 ## Diseño
