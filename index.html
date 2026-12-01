@@ -30,14 +30,26 @@
     --script:"Great Vibes","Segoe Script","Brush Script MT",cursive;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+  body{overflow-x:clip}
   body{
     margin:0;
     font-family:var(--serif);
     color:var(--tinta);
-    background:var(--crema);
+    background:#E9DBD5;
     -webkit-font-smoothing:antialiased;
     scroll-snap-type:y proximity;
+  }
+  /* columna tipo celular: 100% en el teléfono, centrada en escritorio */
+  .app{
+    max-width:480px;
+    margin:0 auto;
+    background:var(--crema);
+    box-shadow:0 0 60px -20px rgba(109,34,51,.45);
+    overflow:hidden;
+  }
+  @media (min-width:520px){
+    .app{border-left:1px solid rgba(201,162,39,.35);border-right:1px solid rgba(201,162,39,.35)}
   }
   .seccion{
     position:relative;
@@ -336,6 +348,7 @@
 </style>
 </head>
 <body>
+<div class="app">
 
 <!-- 1. PORTADA -->
 <section class="seccion hero">
@@ -428,6 +441,7 @@
     <p>8 · enero · 2027</p>
   </div>
 </footer>
+</div><!-- /.app -->
 
 <script>
 (function(){
