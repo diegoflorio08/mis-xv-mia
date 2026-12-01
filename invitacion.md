@@ -47,6 +47,7 @@ Sin usar (restos de la versión con recortes de ramas, se pueden borrar): `asset
 - Paleta tomada de `invitacion_mia_15.png` con ImageMagick:
   `#FBF8F8` (fondo) · `#F6EFEF` · `#E0BBC4` / `#C48C9B` (rosa) · `#BE9849` (oro) · `#6A4A3E` (títulos y botones) · `#4A3B32` (texto).
 - Tipografías: Cormorant Garamond (texto) + Great Vibes (nombres), de Google Fonts, con fallback si no hay internet.
+- Títulos de hoja: versalitas de 14 px con tracking `.36em` en `#6B3946` (más oscuro que el rosa base, para que no se pierdan sobre el fondo de flores).
 - Columna tipo celular: `max-width:480px` centrada; secciones de `100svh` con `scroll-snap`.
 - Fondos: `assets/cerezo.webp` (plantilla completa, sin texto) al 30 % de opacidad; 14 % en el cierre.
 - Animaciones: 4–5 mariposas rosadas/doradas con aleteo + destellos dorados fijos y 9 brillos de fondo por hoja, todos en capas `pointer-events:none`. Se desactivan con `prefers-reduced-motion`.
