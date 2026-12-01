@@ -363,6 +363,64 @@
   }
   .sub-final{font-style:italic;color:#7a6660;font-size:1.02rem;margin:.2em 0 0;max-width:26ch}
 
+
+  /* ---------- FORMULARIO DE ASISTENCIA ---------- */
+  .formulario{max-width:430px;width:100%}
+  .campo{margin-bottom:1.05rem;text-align:left}
+  .campo > label{
+    display:block;
+    font-size:.66rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:#9a7b74;
+    margin-bottom:.42rem;
+  }
+  .campo input[type=text],.campo input[type=tel],.campo input[type=number],.campo textarea{
+    width:100%;
+    font-family:var(--serif);
+    font-size:1rem;
+    color:var(--tinta);
+    background:#fff;
+    border:1px solid rgba(190,152,73,.45);
+    border-radius:12px;
+    padding:.75em .9em;
+    appearance:none;
+    -webkit-appearance:none;
+  }
+  .campo textarea{resize:vertical;min-height:4.2em;line-height:1.45}
+  .campo input:focus,.campo textarea:focus{
+    outline:none;
+    border-color:var(--rosa);
+    box-shadow:0 0 0 3px rgba(196,140,155,.18);
+  }
+  .campo input::placeholder,.campo textarea::placeholder{color:#b9a7a2;font-style:italic}
+  .segmento{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .op{position:relative;cursor:pointer}
+  .op input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+  .op span{
+    display:block;text-align:center;
+    padding:.72em .35em;
+    border:1px solid rgba(190,152,73,.45);
+    border-radius:999px;
+    background:#fff;
+    font-size:.85rem;
+    color:#7a6660;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .op input:checked + span{background:var(--borgona);color:#fff;border-color:var(--borgona)}
+  .op input:focus-visible + span{box-shadow:0 0 0 3px rgba(196,140,155,.25)}
+  #campoPersonas{display:none}
+  #campoPersonas.visible{display:block}
+  .estado{
+    min-height:1.2rem;
+    margin:.7rem 0 0;
+    font-size:.8rem;
+    font-style:italic;
+    color:#a3543f;
+  }
+  .estado.ok{color:#5f7d4a}
+  .btn.ancho{width:100%;justify-content:center}
+
   /* animación de aparición */
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .reveal.vis{opacity:1;transform:none}
@@ -451,6 +509,46 @@
 </section>
 
 <!-- 5. REGALO / SOBRE VIRTUAL -->
+<!-- 5. CONFIRMACIÓN DE ASISTENCIA -->
+<section class="seccion">
+  <img class="rama tr " src="assets/rama-der.webp" alt="" aria-hidden="true">
+  <div class="reveal formulario">
+    <p class="titulo">Confirmá tu asistencia</p>
+    <p class="destacado" style="font-size:clamp(1.4rem,6vw,1.9rem)">Me ayuda a organizar<br>todo para esa noche</p>
+    <form id="formAsistencia" novalidate>
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Tu nombre y apellido" autocomplete="name" required>
+      </div>
+      <div class="campo">
+        <label for="telefono">Teléfono / WhatsApp</label>
+        <input id="telefono" name="telefono" type="tel" placeholder="11 0000 0000" autocomplete="tel" inputmode="tel">
+      </div>
+      <div class="campo">
+        <label>¿Podés asistir?</label>
+        <div class="segmento">
+          <label class="op"><input type="radio" name="asiste" value="si" checked><span>Sí, asistiré</span></label>
+          <label class="op"><input type="radio" name="asiste" value="no"><span>No podré</span></label>
+        </div>
+      </div>
+      <div class="campo" id="campoPersonas">
+        <label for="personas">Cantidad de personas</label>
+        <input id="personas" name="personas" type="number" min="1" max="12" step="1" value="1" inputmode="numeric">
+      </div>
+      <div class="campo">
+        <label for="restriccion">¿Tenés alguna restricción alimentaria?</label>
+        <input id="restriccion" name="restriccion" type="text" placeholder="Vegetariano, celíaco… (opcional)">
+      </div>
+      <div class="campo">
+        <label for="mensaje">Un mensaje para Mía</label>
+        <textarea id="mensaje" name="mensaje" rows="3" placeholder="Escribí unas palabras especiales…"></textarea>
+      </div>
+      <button class="btn solido ancho" type="submit">Enviar confirmación</button>
+      <p class="estado" id="estadoAsistencia" role="status"></p>
+    </form>
+  </div>
+</section>
+
 <section class="seccion">
   <img class="rama tl " src="assets/rama-izq.webp" alt="" aria-hidden="true">
   <div class="reveal">
@@ -584,6 +682,62 @@
   } else {
     items.forEach(function(el){ el.classList.add("vis"); });
   }
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  /* >>> CAMBIAR POR EL NUMERO QUE RECIBE LAS CONFIRMACIONES (formato internacional, sin + ni espacios) */
+  var WHATSAPP = "5491162661119"; /* prueba */
+
+  var form = document.getElementById("formAsistencia");
+  var campoPersonas = document.getElementById("campoPersonas");
+  var estado = document.getElementById("estadoAsistencia");
+  var personas = document.getElementById("personas");
+
+  function asiste(){ return form.querySelector('input[name="asiste"]:checked').value; }
+  function sincroniza(){
+    if (asiste() === "si"){ campoPersonas.classList.add("visible"); }
+    else { campoPersonas.classList.remove("visible"); }
+  }
+  form.querySelectorAll('input[name="asiste"]').forEach(function(r){
+    r.addEventListener("change", sincroniza);
+  });
+  sincroniza();
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nombre = document.getElementById("nombre").value.trim();
+    var tel = document.getElementById("telefono").value.trim();
+    var rest = document.getElementById("restriccion").value.trim();
+    var msg = document.getElementById("mensaje").value.trim();
+
+    if (nombre.length < 3){
+      estado.className = "estado";
+      estado.textContent = "Escribí tu nombre y apellido.";
+      document.getElementById("nombre").focus();
+      return;
+    }
+
+    var lineas = ["Hola! Confirmo mi asistencia a los XV de Mía", ""];
+    lineas.push("Nombre: " + nombre);
+    if (tel) lineas.push("Teléfono: " + tel);
+    if (asiste() === "si"){
+      lineas.push("Asistencia: Sí");
+      var n = parseInt(personas.value, 10) || 1;
+      lineas.push("Personas: " + n);
+    } else {
+      lineas.push("Asistencia: No podré");
+    }
+    if (rest) lineas.push("Restricción alimentaria: " + rest);
+    if (msg) lineas.push("Mensaje: " + msg);
+
+    var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lineas.join("\n"));
+    window.open(url, "_blank");
+    estado.className = "estado ok";
+    estado.textContent = "¡Listo! Se abrió WhatsApp para enviar la confirmación.";
+  });
 })();
 </script>
 </body>
