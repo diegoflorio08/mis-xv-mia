@@ -35,11 +35,11 @@ Sin usar (restos de la versión con recortes de ramas, se pueden borrar): `asset
 ## Estructura (7 pantallas, scroll por secciones)
 
 1. **Portada** — MIS XV AÑOS / Mía / frase / fecha.
-2. **Contador** — días, horas, min, seg hasta `2027-01-08T21:30:00-03:00` + botón que descarga un `.ics`.
+2. **Contador** — días, horas, min, seg hasta `2027-01-08T21:30:00-03:00`, mini calendario de enero 2027 con el día 8 marcado (se arma por JS desde la fecha del evento) + botón que descarga un `.ics`.
 3. **Cuándo y dónde** — datos + botón a Google Maps + mapa embebido plegable.
 4. **Dress code** — leyenda de colores reservados + dos círculos (rosa `#E0BBC4`, dorado `#BE9849`).
 5. **Confirmación de asistencia** — formulario que envía por WhatsApp.
-6. **Regalo** — texto del sobre + desplegable con alias / a nombre de / cuenta y botón *Copiar alias*.
+6. **Regalo** — texto del sobre + desplegable con alias / a nombre de / cuenta y botón *Copiar alias*. Alias a 1.42 rem y datos a 1.18 rem para que se lean bien.
 7. **Cierre** — fondo marrón con el nombre.
 
 ## Diseño

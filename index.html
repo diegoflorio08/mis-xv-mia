@@ -199,6 +199,49 @@
   }
   .llego.visible{display:block}
 
+  /* ---------- MINI CALENDARIO ---------- */
+  .cal{
+    width:270px;
+    max-width:100%;
+    margin:1.3rem auto 0;
+    padding:.85rem .8rem .95rem;
+    background:#fff;
+    border:1px solid rgba(190,152,73,.4);
+    border-radius:16px;
+    box-shadow:var(--sombra);
+  }
+  .cal-mes{
+    margin:0 0 .65rem;
+    font-size:.66rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--borgona);
+  }
+  .cal-sem,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.12rem}
+  .cal-sem span{
+    font-size:.56rem;
+    letter-spacing:.06em;
+    color:#8A736B;
+    padding-bottom:.3rem;
+  }
+  .cal-grid span{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    aspect-ratio:1;
+    font-size:.8rem;
+    font-variant-numeric:tabular-nums;
+    color:var(--tinta);
+    border-radius:50%;
+  }
+  .cal-grid .evento{
+    background:var(--borgona);
+    color:#fff;
+    font-weight:600;
+    box-shadow:0 0 0 2px rgba(190,152,73,.55);
+  }
+  .cal + .botones{margin-top:1rem}
+
   /* ---------- DATOS ---------- */
   .tarjeta{
     background:#fff;
@@ -517,7 +560,7 @@
 
 
   /* ---------- DATOS PARA TRANSFERIR (desplegable) ---------- */
-  .regalo-datos{width:100%;max-width:340px;margin:1.5rem auto 0;text-align:center}
+  .regalo-datos{width:100%;max-width:360px;margin:1.5rem auto 0;text-align:center}
   .regalo-datos summary{
     list-style:none;
     cursor:pointer;
@@ -566,7 +609,7 @@
   }
   .datos-lista .fila:last-child{border-bottom:0}
   .datos-lista .fila span{
-    font-size:.62rem;
+    font-size:.68rem;
     letter-spacing:.16em;
     text-transform:uppercase;
     color:#6B544E;
@@ -574,11 +617,12 @@
   }
   .datos-lista .fila b{
     font-weight:500;
-    font-size:1rem;
+    font-size:1.18rem;
     color:var(--borgona);
     text-align:right;
     word-break:break-word;
   }
+  .datos-lista #alias{font-size:1.42rem;letter-spacing:.01em;line-height:1.2}
   .regalo-datos .btn{margin-top:.9rem}
   .regalo-datos .aviso{text-align:center}
 
@@ -626,6 +670,13 @@
       <div class="caja"><div class="num" id="h">--</div><div class="eti">Horas</div></div>
       <div class="caja"><div class="num" id="m">--</div><div class="eti">Min</div></div>
       <div class="caja"><div class="num" id="s">--</div><div class="eti">Seg</div></div>
+    </div>
+    <div class="cal" role="group" id="cal" aria-label="Calendario del mes del evento">
+      <p class="cal-mes" id="cal-mes"></p>
+      <div class="cal-sem" aria-hidden="true">
+        <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
     </div>
     <div class="botones">
       <button class="btn" id="calendario" type="button">Agregar al calendario</button>
@@ -792,6 +843,34 @@
   }
   tick();
   setInterval(tick, 1000);
+
+  /* ---------- mini calendario ---------- */
+  (function(){
+    var grilla = document.getElementById("cal-grid");
+    if (!grilla) return;
+    var meses = ["enero","febrero","marzo","abril","mayo","junio","julio",
+                 "agosto","septiembre","octubre","noviembre","diciembre"];
+    /* la fecha se lee del ISO sin zona horaria: así no se corre de día
+       en celulares con otro huso horario */
+    var p = EVENTO.inicio.slice(0, 10).split("-");
+    var anio = +p[0], mes = +p[1] - 1, dia = +p[2];
+    var etiqueta = meses[mes] + " " + anio;
+
+    document.getElementById("cal-mes").textContent = etiqueta;
+    document.getElementById("cal").setAttribute("aria-label",
+      "Calendario de " + etiqueta + ": el día " + dia + " está marcado");
+
+    var lunesPrimero = (new Date(anio, mes, 1).getDay() + 6) % 7;
+    var total = new Date(anio, mes + 1, 0).getDate();
+    var html = "";
+    for (var i = 0; i < lunesPrimero; i++) html += "<span></span>";
+    for (var n = 1; n <= total; n++){
+      html += (n === dia)
+        ? '<span class="evento" aria-current="date" title="Fecha del evento">' + n + "</span>"
+        : "<span>" + n + "</span>";
+    }
+    grilla.innerHTML = html;
+  })();
 
   /* ---------- mapa ---------- */
   var q = encodeURIComponent(EVENTO.lugar);
