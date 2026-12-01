@@ -24,11 +24,13 @@ Proyecto personal de Dafcom (no relacionado con SuitESTENSA).
 ```
 index.html            todo el sitio (HTML + CSS + JS, sin librerías)
 og.jpg                1200x630, miniatura que muestra WhatsApp al compartir
-assets/cerezo.webp     plantilla de flores (fondo de cada hoja) 40 KB
-assets/invitacion_mia_15.png   tarjeta original (referencia)
-assets/sobre_virtual_mia.png   sobre original (referencia)
+assets/cerezo.webp     plantilla de flores (fondo de cada hoja) 38 KB
+assets/invitacion_mia_15.png   tarjeta original (referencia, 980 KB)
+assets/sobre_virtual_mia.png   sobre original (referencia, 709 KB)
 .nojekyll             evita el procesado Jekyll de GitHub Pages
 ```
+
+Sin usar (restos de la versión con recortes de ramas, se pueden borrar): `assets/rama-izq|der|abajo.png` y `.webp` — 602 KB que no descarga nadie.
 
 ## Estructura (7 pantallas, scroll por secciones)
 
@@ -46,7 +48,7 @@ assets/sobre_virtual_mia.png   sobre original (referencia)
   `#FBF8F8` (fondo) · `#F6EFEF` · `#E0BBC4` / `#C48C9B` (rosa) · `#BE9849` (oro) · `#6A4A3E` (títulos y botones) · `#4A3B32` (texto).
 - Tipografías: Cormorant Garamond (texto) + Great Vibes (nombres), de Google Fonts, con fallback si no hay internet.
 - Columna tipo celular: `max-width:480px` centrada; secciones de `100svh` con `scroll-snap`.
-- Fondos: `assets/cerezo.webp` (plantilla completa, sin texto) al 42 % de opacidad; 22 % en el cierre.
+- Fondos: `assets/cerezo.webp` (plantilla completa, sin texto) al 30 % de opacidad; 14 % en el cierre.
 - Animaciones: 4–5 mariposas rosadas/doradas con aleteo + destellos dorados fijos y 9 brillos de fondo por hoja, todos en capas `pointer-events:none`. Se desactivan con `prefers-reduced-motion`.
 - Meta `noindex,nofollow` (contiene dirección y alias).
 
@@ -64,11 +66,27 @@ Buscar esa línea en `index.html` (bloque `<script>` del final) para cambiar el 
 ## Cómo actualizar
 
 ```bash
-cd ~/Documentos/Invitacion_Mia15
+cd ~/Documentos/fiesta15
 # editar index.html
 git add -A && git commit -m "cambio" && git push
 ```
 GitHub Pages republica en ~1 minuto en el mismo link. Nunca hay que reenviar archivos.
+
+## Punto cero (backup)
+
+Estado publicado el 2026-12-01, commit `b0d777a`. Para volver a él:
+
+```bash
+cd ~/Documentos/fiesta15
+git checkout punto-cero            # solo mirar
+git reset --hard punto-cero        # volver y descartar cambios posteriores
+```
+
+- Tag git `punto-cero` (local y en GitHub).
+- Snapshot completo, incluye `.git`: `~/Documentos/backups/fiesta15_punto_cero_2026-12-01.tar.gz`.
+  Restaurar si se rompe el repo: `tar xzf …tar.gz -C ~/Documentos/`
+- El tag no se mueve: los cambios nuevos van sobre `main` y `punto-cero` sigue apuntando al estado original.
+
 
 ## Configuración inicial de la cuenta (hecho 2026-12-01)
 
