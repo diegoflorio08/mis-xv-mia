@@ -288,6 +288,7 @@
 
   /* ---------- BOTONES ---------- */
   .botones{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.5rem}
+  .tarjeta .botones{margin-top:2.2rem}
   .btn{
     appearance:none;
     font-family:var(--serif);
@@ -403,7 +404,14 @@
     margin:0 auto .9em;
     max-width:16ch;
   }
-  .sub-final{font-style:italic;color:#5A4440;font-size:1.02rem;margin:.2em auto 0;max-width:26ch;text-align:center}
+  .alias-texto{
+    font-size:clamp(1.7rem,7.7vw,2.4rem);
+    font-weight:500;
+    line-height:1.3;
+    color:var(--borgona);
+    margin:0 auto;
+    max-width:22ch;
+  }
 
 
   /* ---------- FORMULARIO DE ASISTENCIA ---------- */
@@ -787,8 +795,7 @@
   <div class="reveal">
     <p class="titulo">Un detalle</p>
     <p class="frase-final">Festejar juntos es el mejor regalo…</p>
-    <p class="destacado">Si además deseas igual<br>hacerme un presente</p>
-    <p class="sub-final">Te dejo mi alias para mayor comodidad</p>
+    <p class="alias-texto">Si además deseas hacerme un presente, te dejo mi alias para mayor comodidad.</p>
     <div class="regalo-datos">
       <details>
         <summary>Ver alias y datos</summary>
