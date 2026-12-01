@@ -4,7 +4,7 @@ Proyecto personal de Dafcom (no relacionado con SuitESTENSA).
 
 - **Link para compartir:** https://diegoflorio08.github.io/mis-xv-mia/
 - **Repo:** https://github.com/diegoflorio08/mis-xv-mia (público)
-- **Carpeta local:** `~/Documentos/Invitacion_Mia15/` (es el repo git)
+- **Carpeta local:** `~/Documentos/fiesta15/` (es el repo git)
 - **Hosting:** GitHub Pages, rama `main`, raíz del repo
 - **Publicado:** 2026-12-01
 
