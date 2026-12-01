@@ -19,13 +19,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   :root{
-    --crema:#FBF6F2;
-    --papel:#F4E9E3;
-    --rosa:#C9788E;
-    --borgona:#6D2233;
-    --oro:#C9A227;
-    --tinta:#3B2A2E;
-    --sombra:0 18px 40px -18px rgba(109,34,51,.35);
+    --crema:#FBF8F8;
+    --papel:#F6EFEF;
+    --rosa:#C48C9B;
+    --borgona:#6A4A3E;
+    --oro:#BE9849;
+    --tinta:#4A3B32;
+    --sombra:0 18px 40px -18px rgba(106,74,62,.28);
     --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
     --script:"Great Vibes","Segoe Script","Brush Script MT",cursive;
   }
@@ -337,6 +337,31 @@
   .pie .nombre{color:#f7d9e0;font-size:clamp(2.4rem,12vw,3.4rem);text-shadow:none}
   .pie p{font-style:italic;opacity:.85;margin:.4em 0 0}
 
+
+  /* ---------- RAMAS DE CEREZO ---------- */
+  .svg-defs{position:absolute;width:0;height:0;overflow:hidden}
+  .seccion > .rama{
+    position:absolute;
+    width:clamp(160px,58vw,270px);
+    height:auto;
+    z-index:0;
+    opacity:.9;
+    pointer-events:none;
+  }
+  .rama.tl{top:-6px;left:-14px}
+  .rama.tr{top:-6px;right:-14px;transform:scaleX(-1)}
+  .rama.bl{bottom:-8px;left:-14px;transform:scaleY(-1)}
+  .rama.suave{opacity:.55}
+  .frase-final{
+    font-family:var(--script);
+    font-size:clamp(1.9rem,8.6vw,2.7rem);
+    line-height:1.25;
+    color:var(--rosa);
+    margin:0 0 .9em;
+    max-width:16ch;
+  }
+  .sub-final{font-style:italic;color:#7a6660;font-size:1.02rem;margin:.2em 0 0;max-width:26ch}
+
   /* animación de aparición */
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .reveal.vis{opacity:1;transform:none}
@@ -349,9 +374,11 @@
 </head>
 <body>
 <div class="app">
+<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="rama" viewBox="0 0 400 300"><g fill="#F0D6DC" stroke="#D6A5B2" stroke-width="1.1" stroke-opacity=".8"><g transform="translate(59.6 -38.2) rotate(13.3)"><ellipse cx="7.04" cy="0.00" rx="5.90" ry="8.40" transform="rotate(0.0 7.04 0.00)"/><ellipse cx="2.17" cy="6.69" rx="5.90" ry="8.40" transform="rotate(72.0 2.17 6.69)"/><ellipse cx="-5.69" cy="4.14" rx="5.90" ry="8.40" transform="rotate(144.0 -5.69 4.14)"/><ellipse cx="-5.69" cy="-4.14" rx="5.90" ry="8.40" transform="rotate(216.0 -5.69 -4.14)"/><ellipse cx="2.17" cy="-6.69" rx="5.90" ry="8.40" transform="rotate(288.0 2.17 -6.69)"/><circle r="2.27"/></g><g transform="translate(88.3 40.6) rotate(58.3)"><ellipse cx="5.80" cy="0.00" rx="4.87" ry="6.93" transform="rotate(0.0 5.80 0.00)"/><ellipse cx="1.79" cy="5.52" rx="4.87" ry="6.93" transform="rotate(72.0 1.79 5.52)"/><ellipse cx="-4.70" cy="3.41" rx="4.87" ry="6.93" transform="rotate(144.0 -4.70 3.41)"/><ellipse cx="-4.70" cy="-3.41" rx="4.87" ry="6.93" transform="rotate(216.0 -4.70 -3.41)"/><ellipse cx="1.79" cy="-5.52" rx="4.87" ry="6.93" transform="rotate(288.0 1.79 -5.52)"/><circle r="1.87"/></g><g transform="translate(181.0 2.4) rotate(11.3)"><ellipse cx="7.11" cy="0.00" rx="5.96" ry="8.48" transform="rotate(0.0 7.11 0.00)"/><ellipse cx="2.20" cy="6.76" rx="5.96" ry="8.48" transform="rotate(72.0 2.20 6.76)"/><ellipse cx="-5.75" cy="4.18" rx="5.96" ry="8.48" transform="rotate(144.0 -5.75 4.18)"/><ellipse cx="-5.75" cy="-4.18" rx="5.96" ry="8.48" transform="rotate(216.0 -5.75 -4.18)"/><ellipse cx="2.20" cy="-6.76" rx="5.96" ry="8.48" transform="rotate(288.0 2.20 -6.76)"/><circle r="2.29"/></g><g transform="translate(187.0 -16.4) rotate(13.7)"><ellipse cx="5.73" cy="0.00" rx="4.80" ry="6.84" transform="rotate(0.0 5.73 0.00)"/><ellipse cx="1.77" cy="5.45" rx="4.80" ry="6.84" transform="rotate(72.0 1.77 5.45)"/><ellipse cx="-4.63" cy="3.37" rx="4.80" ry="6.84" transform="rotate(144.0 -4.63 3.37)"/><ellipse cx="-4.63" cy="-3.37" rx="4.80" ry="6.84" transform="rotate(216.0 -4.63 -3.37)"/><ellipse cx="1.77" cy="-5.45" rx="4.80" ry="6.84" transform="rotate(288.0 1.77 -5.45)"/><circle r="1.85"/></g><g transform="translate(181.0 95.1) rotate(46.1)"><ellipse cx="6.87" cy="0.00" rx="5.76" ry="8.20" transform="rotate(0.0 6.87 0.00)"/><ellipse cx="2.12" cy="6.53" rx="5.76" ry="8.20" transform="rotate(72.0 2.12 6.53)"/><ellipse cx="-5.56" cy="4.04" rx="5.76" ry="8.20" transform="rotate(144.0 -5.56 4.04)"/><ellipse cx="-5.56" cy="-4.04" rx="5.76" ry="8.20" transform="rotate(216.0 -5.56 -4.04)"/><ellipse cx="2.12" cy="-6.53" rx="5.76" ry="8.20" transform="rotate(288.0 2.12 -6.53)"/><circle r="2.22"/></g><g transform="translate(274.7 58.2) rotate(60.5)"><ellipse cx="8.05" cy="0.00" rx="6.75" ry="9.61" transform="rotate(0.0 8.05 0.00)"/><ellipse cx="2.49" cy="7.66" rx="6.75" ry="9.61" transform="rotate(72.0 2.49 7.66)"/><ellipse cx="-6.51" cy="4.73" rx="6.75" ry="9.61" transform="rotate(144.0 -6.51 4.73)"/><ellipse cx="-6.51" cy="-4.73" rx="6.75" ry="9.61" transform="rotate(216.0 -6.51 -4.73)"/><ellipse cx="2.49" cy="-7.66" rx="6.75" ry="9.61" transform="rotate(288.0 2.49 -7.66)"/><circle r="2.60"/></g><g transform="translate(290.2 36.2) rotate(20.8)"><ellipse cx="6.15" cy="0.00" rx="5.16" ry="7.34" transform="rotate(0.0 6.15 0.00)"/><ellipse cx="1.90" cy="5.85" rx="5.16" ry="7.34" transform="rotate(72.0 1.90 5.85)"/><ellipse cx="-4.98" cy="3.61" rx="5.16" ry="7.34" transform="rotate(144.0 -4.98 3.61)"/><ellipse cx="-4.98" cy="-3.61" rx="5.16" ry="7.34" transform="rotate(216.0 -4.98 -3.61)"/><ellipse cx="1.90" cy="-5.85" rx="5.16" ry="7.34" transform="rotate(288.0 1.90 -5.85)"/><circle r="1.98"/></g><g transform="translate(291.3 170.9) rotate(61.0)"><ellipse cx="7.96" cy="0.00" rx="6.67" ry="9.50" transform="rotate(0.0 7.96 0.00)"/><ellipse cx="2.46" cy="7.57" rx="6.67" ry="9.50" transform="rotate(72.0 2.46 7.57)"/><ellipse cx="-6.44" cy="4.68" rx="6.67" ry="9.50" transform="rotate(144.0 -6.44 4.68)"/><ellipse cx="-6.44" cy="-4.68" rx="6.67" ry="9.50" transform="rotate(216.0 -6.44 -4.68)"/><ellipse cx="2.46" cy="-7.57" rx="6.67" ry="9.50" transform="rotate(288.0 2.46 -7.57)"/><circle r="2.57"/></g><g transform="translate(15.6 -18.5) rotate(33.8)"><ellipse cx="8.40" cy="0.00" rx="7.05" ry="10.03" transform="rotate(0.0 8.40 0.00)"/><ellipse cx="2.60" cy="7.99" rx="7.05" ry="10.03" transform="rotate(72.0 2.60 7.99)"/><ellipse cx="-6.80" cy="4.94" rx="7.05" ry="10.03" transform="rotate(144.0 -6.80 4.94)"/><ellipse cx="-6.80" cy="-4.94" rx="7.05" ry="10.03" transform="rotate(216.0 -6.80 -4.94)"/><ellipse cx="2.60" cy="-7.99" rx="7.05" ry="10.03" transform="rotate(288.0 2.60 -7.99)"/><circle r="2.71"/></g><g transform="translate(86.5 -1.7) rotate(45.3)"><ellipse cx="5.81" cy="0.00" rx="4.87" ry="6.93" transform="rotate(0.0 5.81 0.00)"/><ellipse cx="1.79" cy="5.52" rx="4.87" ry="6.93" transform="rotate(72.0 1.79 5.52)"/><ellipse cx="-4.70" cy="3.41" rx="4.87" ry="6.93" transform="rotate(144.0 -4.70 3.41)"/><ellipse cx="-4.70" cy="-3.41" rx="4.87" ry="6.93" transform="rotate(216.0 -4.70 -3.41)"/><ellipse cx="1.79" cy="-5.52" rx="4.87" ry="6.93" transform="rotate(288.0 1.79 -5.52)"/><circle r="1.87"/></g><g transform="translate(133.0 15.1) rotate(23.9)"><ellipse cx="5.85" cy="0.00" rx="4.91" ry="6.98" transform="rotate(0.0 5.85 0.00)"/><ellipse cx="1.81" cy="5.56" rx="4.91" ry="6.98" transform="rotate(72.0 1.81 5.56)"/><ellipse cx="-4.73" cy="3.44" rx="4.91" ry="6.98" transform="rotate(144.0 -4.73 3.44)"/><ellipse cx="-4.73" cy="-3.44" rx="4.91" ry="6.98" transform="rotate(216.0 -4.73 -3.44)"/><ellipse cx="1.81" cy="-5.56" rx="4.91" ry="6.98" transform="rotate(288.0 1.81 -5.56)"/><circle r="1.89"/></g><g transform="translate(194.2 58.2) rotate(17.7)"><ellipse cx="5.95" cy="0.00" rx="4.99" ry="7.10" transform="rotate(0.0 5.95 0.00)"/><ellipse cx="1.84" cy="5.65" rx="4.99" ry="7.10" transform="rotate(72.0 1.84 5.65)"/><ellipse cx="-4.81" cy="3.49" rx="4.99" ry="7.10" transform="rotate(144.0 -4.81 3.49)"/><ellipse cx="-4.81" cy="-3.49" rx="4.99" ry="7.10" transform="rotate(216.0 -4.81 -3.49)"/><ellipse cx="1.84" cy="-5.65" rx="4.99" ry="7.10" transform="rotate(288.0 1.84 -5.65)"/><circle r="1.92"/></g><g transform="translate(216.4 67.7) rotate(12.8)"><ellipse cx="8.05" cy="0.00" rx="6.75" ry="9.61" transform="rotate(0.0 8.05 0.00)"/><ellipse cx="2.49" cy="7.66" rx="6.75" ry="9.61" transform="rotate(72.0 2.49 7.66)"/><ellipse cx="-6.51" cy="4.73" rx="6.75" ry="9.61" transform="rotate(144.0 -6.51 4.73)"/><ellipse cx="-6.51" cy="-4.73" rx="6.75" ry="9.61" transform="rotate(216.0 -6.51 -4.73)"/><ellipse cx="2.49" cy="-7.66" rx="6.75" ry="9.61" transform="rotate(288.0 2.49 -7.66)"/><circle r="2.60"/></g><g transform="translate(273.2 113.2) rotate(52.7)"><ellipse cx="6.17" cy="0.00" rx="5.18" ry="7.37" transform="rotate(0.0 6.17 0.00)"/><ellipse cx="1.91" cy="5.87" rx="5.18" ry="7.37" transform="rotate(72.0 1.91 5.87)"/><ellipse cx="-4.99" cy="3.63" rx="5.18" ry="7.37" transform="rotate(144.0 -4.99 3.63)"/><ellipse cx="-4.99" cy="-3.63" rx="5.18" ry="7.37" transform="rotate(216.0 -4.99 -3.63)"/><ellipse cx="1.91" cy="-5.87" rx="5.18" ry="7.37" transform="rotate(288.0 1.91 -5.87)"/><circle r="1.99"/></g><g transform="translate(322.4 166.7) rotate(30.3)"><ellipse cx="5.94" cy="0.00" rx="4.98" ry="7.09" transform="rotate(0.0 5.94 0.00)"/><ellipse cx="1.84" cy="5.65" rx="4.98" ry="7.09" transform="rotate(72.0 1.84 5.65)"/><ellipse cx="-4.81" cy="3.49" rx="4.98" ry="7.09" transform="rotate(144.0 -4.81 3.49)"/><ellipse cx="-4.81" cy="-3.49" rx="4.98" ry="7.09" transform="rotate(216.0 -4.81 -3.49)"/><ellipse cx="1.84" cy="-5.65" rx="4.98" ry="7.09" transform="rotate(288.0 1.84 -5.65)"/><circle r="1.92"/></g><g transform="translate(362.3 192.2) rotate(57.8)"><ellipse cx="8.59" cy="0.00" rx="7.20" ry="10.25" transform="rotate(0.0 8.59 0.00)"/><ellipse cx="2.65" cy="8.17" rx="7.20" ry="10.25" transform="rotate(72.0 2.65 8.17)"/><ellipse cx="-6.95" cy="5.05" rx="7.20" ry="10.25" transform="rotate(144.0 -6.95 5.05)"/><ellipse cx="-6.95" cy="-5.05" rx="7.20" ry="10.25" transform="rotate(216.0 -6.95 -5.05)"/><ellipse cx="2.65" cy="-8.17" rx="7.20" ry="10.25" transform="rotate(288.0 2.65 -8.17)"/><circle r="2.77"/></g></g><g fill="#BE9849" fill-opacity=".75"></g><path d="M-14.0 -14.0 L-7.3 -13.5 L-0.7 -13.0 L5.9 -12.3 L12.5 -11.5 L19.0 -10.6 L25.6 -9.6 L32.0 -8.4 L38.5 -7.2 L44.9 -5.8 L51.4 -4.3 L57.7 -2.7 L64.1 -1.0 L70.5 0.9 L76.8 2.8 L83.2 4.9 L89.5 7.1 L95.8 9.4 L102.2 11.8 L108.5 14.3 L114.8 17.0 L121.1 19.7 L127.5 22.6 L133.8 25.6 L140.1 28.8 L146.5 32.0 L152.9 35.4 L159.2 38.8 L165.6 42.4 L172.1 46.2 L178.5 50.0 L185.0 54.0 L191.4 58.0 L198.0 62.2 L204.5 66.6 L211.1 71.0 L217.7 75.6 L224.3 80.3 L231.0 85.1 L237.8 90.0 L244.5 95.0 L251.3 100.2 L258.2 105.5 L265.1 110.9 L272.1 116.5 L279.1 122.1 L286.1 127.9 L293.3 133.8 L300.4 139.9 L307.7 146.0 L315.0 152.3 L322.4 158.7 L329.8 165.2 L337.3 171.9 L344.9 178.7 L352.5 185.6 L360.3 192.6 L368.1 199.8 L376.0 207.1 L383.9 214.5 L392.0 222.0" stroke="#8A6147" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-14.0 -14.0 L-7.3 -13.5 L-0.7 -13.0 L5.9 -12.3 L12.5 -11.5 L19.0 -10.6 L25.6 -9.6 L32.0 -8.4 L38.5 -7.2 L44.9 -5.8 L51.4 -4.3 L57.7 -2.7 L64.1 -1.0 L70.5 0.9 L76.8 2.8 L83.2 4.9 L89.5 7.1 L95.8 9.4 L102.2 11.8 L108.5 14.3 L114.8 17.0 L121.1 19.7 L127.5 22.6 L133.8 25.6 L140.1 28.8 L146.5 32.0 L152.9 35.4 L159.2 38.8 L165.6 42.4 L172.1 46.2 L178.5 50.0 L185.0 54.0 L191.4 58.0 L198.0 62.2 L204.5 66.6 L211.1 71.0 L217.7 75.6 L224.3 80.3 L231.0 85.1 L237.8 90.0 L244.5 95.0 L251.3 100.2 L258.2 105.5 L265.1 110.9 L272.1 116.5 L279.1 122.1 L286.1 127.9 L293.3 133.8 L300.4 139.9 L307.7 146.0 L315.0 152.3 L322.4 158.7 L329.8 165.2 L337.3 171.9 L344.9 178.7 L352.5 185.6 L360.3 192.6 L368.1 199.8 L376.0 207.1 L383.9 214.5 L392.0 222.0" stroke="#A9805F" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M51.4 -4.3 L52.2 -7.2 L53.1 -10.1 L53.9 -13.0 L54.7 -16.0 L55.5 -19.0 L56.3 -22.1 L57.0 -25.3 L57.7 -28.5 L58.5 -31.7 L59.2 -35.0 L59.8 -38.3 L60.5 -41.7 L61.1 -45.1 L61.7 -48.6 L62.3 -52.1 L62.9 -55.7 L63.4 -59.3 L64.0 -63.0" stroke="#9A7350" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M102.2 11.8 L101.3 15.0 L100.4 18.1 L99.5 21.1 L98.5 24.0 L97.6 26.9 L96.6 29.6 L95.6 32.3 L94.6 34.9 L93.6 37.4 L92.6 39.9 L91.6 42.2 L90.5 44.4 L89.5 46.6 L88.4 48.7 L87.3 50.7 L86.2 52.6 L85.1 54.4 L83.9 56.2" stroke="#9A7350" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M152.9 35.4 L154.8 32.5 L156.7 29.7 L158.8 26.7 L160.8 23.8 L163.0 20.7 L165.2 17.6 L167.5 14.4 L169.8 11.2 L172.2 7.9 L174.7 4.6 L177.2 1.2 L179.8 -2.3 L182.5 -5.8 L185.2 -9.3 L188.0 -13.0 L190.9 -16.7 L193.8 -20.4 L196.7 -24.2" stroke="#9A7350" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M198.0 62.2 L195.9 65.1 L194.0 67.9 L192.2 70.7 L190.5 73.5 L188.9 76.3 L187.4 79.0 L186.0 81.7 L184.7 84.4 L183.5 87.1 L182.4 89.7 L181.4 92.3 L180.6 94.9 L179.8 97.5 L179.2 100.1 L178.6 102.6 L178.2 105.1 L177.8 107.6 L177.6 110.1" stroke="#9A7350" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M244.5 95.0 L247.7 91.1 L250.9 87.2 L254.0 83.3 L257.0 79.5 L260.0 75.8 L262.9 72.1 L265.7 68.4 L268.5 64.8 L271.2 61.2 L273.9 57.7 L276.5 54.3 L279.0 50.8 L281.5 47.5 L283.9 44.1 L286.2 40.9 L288.5 37.6 L290.7 34.5 L292.9 31.3" stroke="#9A7350" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M300.4 139.9 L299.5 142.8 L298.6 145.8 L297.6 148.7 L296.6 151.6 L295.6 154.6 L294.5 157.5 L293.4 160.3 L292.2 163.2 L291.0 166.1 L289.8 168.9 L288.5 171.8 L287.2 174.6 L285.8 177.4 L284.4 180.2 L283.0 183.0 L281.5 185.8 L280.0 188.6 L278.4 191.4" stroke="#9A7350" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol></svg>
 
 <!-- 1. PORTADA -->
 <section class="seccion hero">
+  <svg class="rama tl " viewBox="0 0 400 300" aria-hidden="true"><use href="#rama"/></svg>
   <div class="marco reveal">
     <p class="sobre-titulo">Mis quince</p>
     <h1>MIS XV AÑOS</h1>
@@ -366,6 +393,7 @@
 
 <!-- 2. CONTADOR -->
 <section class="seccion">
+  <svg class="rama tr suave" viewBox="0 0 400 300" aria-hidden="true"><use href="#rama"/></svg>
   <div class="reveal">
     <p class="titulo">Falta cada vez menos</p>
     <p class="llego" id="llego">¡Llegó el día!</p>
@@ -383,6 +411,7 @@
 
 <!-- 3. CUÁNDO Y DÓNDE -->
 <section class="seccion">
+  <svg class="rama tl " viewBox="0 0 400 300" aria-hidden="true"><use href="#rama"/></svg>
   <div class="reveal">
     <p class="titulo">Cuándo y dónde</p>
     <div class="tarjeta">
@@ -411,6 +440,7 @@
 
 <!-- 4. DRESS CODE -->
 <section class="seccion dress">
+  <svg class="rama tr " viewBox="0 0 400 300" aria-hidden="true"><use href="#rama"/></svg>
   <div class="reveal">
     <p class="titulo">Dress code</p>
     <p class="palabra">Elegante</p>
@@ -421,10 +451,12 @@
 
 <!-- 5. REGALO / SOBRE VIRTUAL -->
 <section class="seccion">
+  <svg class="rama tl " viewBox="0 0 400 300" aria-hidden="true"><use href="#rama"/></svg>
   <div class="reveal">
     <p class="titulo">Un detalle</p>
-    <p class="destacado">Si además querés<br>hacerme un presente</p>
-    <p style="color:#7a5b61;font-style:italic;margin:0;font-size:1.02rem">Te dejo mi alias para mayor comodidad</p>
+    <p class="frase-final">Festejar juntos es el mejor regalo…</p>
+    <p class="destacado">Si además deseas igual<br>hacerme un presente</p>
+    <p class="sub-final">Te dejo mi alias para mayor comodidad</p>
     <div class="alias"><b id="alias">mia.florio19</b></div>
     <div class="aviso" id="aviso">Alias copiado ✓</div>
     <div class="botones">
@@ -435,6 +467,7 @@
 
 <!-- 6. CIERRE -->
 <footer class="seccion pie">
+  <svg class="rama tr suave" viewBox="0 0 400 300" aria-hidden="true"><use href="#rama"/></svg>
   <div class="reveal">
     <p class="titulo" style="color:#e9c9d1">Te espero</p>
     <div class="nombre">Mía</div>
