@@ -1,0 +1,81 @@
+# Invitación XV · Mía — documentación
+
+Proyecto personal de Dafcom (no relacionado con SuitESTENSA).
+
+- **Link para compartir:** https://diegoflorio08.github.io/mis-xv-mia/
+- **Repo:** https://github.com/diegoflorio08/mis-xv-mia (público)
+- **Carpeta local:** `~/Documentos/Invitacion_Mia15/` (es el repo git)
+- **Hosting:** GitHub Pages, rama `main`, raíz del repo
+- **Publicado:** 2026-12-01
+
+## Evento
+
+| Dato | Valor |
+|---|---|
+| Festejada | Mía Florio |
+| Fecha | viernes 8 de enero de 2027 |
+| Hora | 21:30 hs |
+| Lugar | Salón Gole Club Eventos — Camino de Cintura 9051, 9 de Abril |
+| Dress code | Elegante (rosa y dorado reservados para la quinceañera) |
+| Alias regalo | `mia.florio19` · a nombre de Mia Florio · cuenta Mercadopago |
+
+## Archivos
+
+```
+index.html            todo el sitio (HTML + CSS + JS, sin librerías)
+og.jpg                1200x630, miniatura que muestra WhatsApp al compartir
+assets/cerezo.webp     plantilla de flores (fondo de cada hoja) 40 KB
+assets/invitacion_mia_15.png   tarjeta original (referencia)
+assets/sobre_virtual_mia.png   sobre original (referencia)
+.nojekyll             evita el procesado Jekyll de GitHub Pages
+```
+
+## Estructura (7 pantallas, scroll por secciones)
+
+1. **Portada** — MIS XV AÑOS / Mía / frase / fecha.
+2. **Contador** — días, horas, min, seg hasta `2027-01-08T21:30:00-03:00` + botón que descarga un `.ics`.
+3. **Cuándo y dónde** — datos + botón a Google Maps + mapa embebido plegable.
+4. **Dress code** — leyenda de colores reservados + dos círculos (rosa `#E0BBC4`, dorado `#BE9849`).
+5. **Confirmación de asistencia** — formulario que envía por WhatsApp.
+6. **Regalo** — texto del sobre + desplegable con alias / a nombre de / cuenta y botón *Copiar alias*.
+7. **Cierre** — fondo marrón con el nombre.
+
+## Diseño
+
+- Paleta tomada de `invitacion_mia_15.png` con ImageMagick:
+  `#FBF8F8` (fondo) · `#F6EFEF` · `#E0BBC4` / `#C48C9B` (rosa) · `#BE9849` (oro) · `#6A4A3E` (títulos y botones) · `#4A3B32` (texto).
+- Tipografías: Cormorant Garamond (texto) + Great Vibes (nombres), de Google Fonts, con fallback si no hay internet.
+- Columna tipo celular: `max-width:480px` centrada; secciones de `100svh` con `scroll-snap`.
+- Fondos: `assets/cerezo.webp` (plantilla completa, sin texto) al 42 % de opacidad; 22 % en el cierre.
+- Animaciones: 4–5 mariposas rosadas/doradas con aleteo + destellos dorados fijos y 9 brillos de fondo por hoja, todos en capas `pointer-events:none`. Se desactivan con `prefers-reduced-motion`.
+- Meta `noindex,nofollow` (contiene dirección y alias).
+
+## Formulario de asistencia
+
+Campos: nombre completo, teléfono/WhatsApp, ¿podés asistir? (Sí/No), cantidad de personas (se oculta si elige "No"), restricción alimentaria y mensaje.
+
+Funciona con link de WhatsApp (`wa.me`): arma el mensaje y lo abre precargado; el invitado toca *Enviar*.
+
+```
+var WHATSAPP = "5491162661119";   /* número de prueba: el de Dafcom */
+```
+Buscar esa línea en `index.html` (bloque `<script>` del final) para cambiar el número final.
+
+## Cómo actualizar
+
+```bash
+cd ~/Documentos/Invitacion_Mia15
+# editar index.html
+git add -A && git commit -m "cambio" && git push
+```
+GitHub Pages republica en ~1 minuto en el mismo link. Nunca hay que reenviar archivos.
+
+## Configuración inicial de la cuenta (hecho 2026-12-01)
+
+- GitHub CLI instalado sin sudo en `~/.local/bin/gh` (v2.83.2), autenticado como `diegoflorio08`, con `gh auth setup-git` para que `git push` use esas credenciales.
+- Pages activado por API: `gh api --method POST repos/diegoflorio08/mis-xv-mia/pages -f "source[branch]=main" -f "source[path]=/"`.
+
+## Pendientes
+
+- [ ] Reemplazar el número de prueba `5491162661119` por el número final que recibe las confirmaciones.
+- [ ] Decidir si se quiere además copia por mail (Formspree) o envío automático (API de WhatsApp Business, paga).
