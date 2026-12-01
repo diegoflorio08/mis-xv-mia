@@ -188,9 +188,10 @@
   /* ---------- TÍTULOS DE SECCIÓN ---------- */
   .titulo{
     font-size:.88rem;
-    letter-spacing:.36em;
+    font-weight:500;
+    letter-spacing:.30em;
     text-transform:uppercase;
-    color:#6B3946;
+    color:#4A2331;
     margin:0 0 1.4rem;
   }
   .destacado{
@@ -334,13 +335,14 @@
     appearance:none;
     font-family:var(--serif);
     font-size:.78rem;
+    font-weight:500;
     letter-spacing:.22em;
     text-transform:uppercase;
     text-decoration:none;
     padding:.95em 1.5em;
     border-radius:999px;
     border:1px solid var(--borgona);
-    color:var(--borgona);
+    color:#4A2331;
     background:transparent;
     cursor:pointer;
     transition:background .25s,color .25s,transform .15s;
@@ -355,11 +357,13 @@
   .dress{background:linear-gradient(180deg,var(--crema),var(--papel))}
   .dress .palabra{
     font-family:var(--script);
-    font-size:clamp(2.2rem,11vw,3.4rem);
+    font-size:clamp(2.6rem,12.5vw,4rem);
     color:var(--rosa);
     line-height:1.1;
   }
-  .dress p{font-style:italic;color:#5F4742;font-size:1.05rem;margin:.6em 0 0}
+  .dress p{font-style:italic;color:#4A2331;font-size:1.25rem;margin:.6em 0 0}
+  .dress .leyenda{font-size:1.15rem;max-width:27ch;color:#4A2331}
+  .dress .titulo{font-size:1rem}
 
   /* ---------- REGALO ---------- */
   .alias{
@@ -449,7 +453,7 @@
     font-size:clamp(1.2rem,5.4vw,1.7rem);
     font-weight:500;
     line-height:1.3;
-    color:var(--borgona);
+    color:#4A2331;
     margin:0 auto;
     max-width:22ch;
   }
@@ -621,9 +625,10 @@
     align-items:center;
     gap:.5rem;
     font-size:.74rem;
+    font-weight:500;
     letter-spacing:.2em;
     text-transform:uppercase;
-    color:var(--borgona);
+    color:#4A2331;
     border:1px solid var(--borgona);
     border-radius:999px;
     padding:.85em 1.3em;
@@ -675,7 +680,14 @@
     text-align:right;
     word-break:break-word;
   }
-  .datos-lista #alias{font-size:1.42rem;letter-spacing:.01em;line-height:1.2}
+  .datos-lista #alias{
+    font-family:var(--serif);
+    font-size:1.4rem;
+    font-weight:500;
+    letter-spacing:.04em;
+    font-variant-numeric:lining-nums;
+    line-height:1.2;
+  }
   .regalo-datos .btn{margin-top:.9rem}
   .regalo-datos .aviso{text-align:center}
 
