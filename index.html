@@ -75,6 +75,35 @@
   }
   .seccion>*{position:relative; z-index:1}
 
+  /* ---------- BOTÓN DE MÚSICA ---------- */
+  .musica{
+    position:fixed;
+    top:calc(.9rem + env(safe-area-inset-top));
+    right:max(calc(.9rem + env(safe-area-inset-right)),calc(50vw - 240px + .9rem));
+    z-index:40;
+    width:44px;height:44px;
+    display:grid;place-items:center;
+    border-radius:50%;
+    border:1px solid rgba(93,63,51,.32);
+    background:rgba(251,248,248,.82);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+    color:var(--borgona);
+    font-size:1.05rem;
+    line-height:1;
+    padding:0;
+    cursor:pointer;
+    box-shadow:0 8px 20px -12px rgba(93,63,51,.55);
+    transition:background .25s,color .25s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .musica:hover{background:var(--borgona);color:#fff}
+  .musica.on{background:var(--borgona);color:#fff}
+  .musica .ico{display:block;transform:translateY(-.04em)}
+  .musica.on .ico{animation:latido 2.6s ease-in-out infinite}
+  @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+  @media (prefers-reduced-motion:reduce){ .musica.on .ico{animation:none} }
+
   /* ---------- HERO ---------- */
   .hero{background:linear-gradient(170deg,var(--papel) 0%,var(--crema) 55%,#fff 100%)}
   .marco{
@@ -651,6 +680,8 @@
 <body>
 <div id="mariposas" aria-hidden="true"></div>
 <div id="destellos" aria-hidden="true"></div>
+<audio id="audio" src="assets/musica.mp3" preload="metadata"></audio>
+<button class="musica" id="musica" type="button" aria-pressed="false" aria-label="Poner la música"><span class="ico">♫</span></button>
 <div class="app">
 
 
@@ -1097,6 +1128,48 @@
   for (var k = 0; k < 4; k++) setTimeout(destello, k * 450);
   setInterval(destello, 620);
 })();
+
+/* ---------- música de fondo ---------- */
+(function(){
+  var audio = document.getElementById("audio");
+  var boton = document.getElementById("musica");
+  if (!audio || !boton) return;
+  var pausadoPorUsuario = false;
+
+  function pintar(sonando){
+    boton.classList.toggle("on", sonando);
+    boton.setAttribute("aria-pressed", sonando ? "true" : "false");
+    boton.setAttribute("aria-label", sonando ? "Pausar la música" : "Poner la música");
+  }
+
+  function poner(){
+    audio.volume = 0.6;
+    if (audio.ended) audio.currentTime = 0;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function(){ pintar(false); });
+  }
+
+  audio.addEventListener("play", function(){ pintar(true); });
+  audio.addEventListener("pause", function(){ pintar(false); });
+  audio.addEventListener("ended", function(){ pausadoPorUsuario = true; pintar(false); });
+
+  boton.addEventListener("click", function(){
+    if (audio.paused){ pausadoPorUsuario = false; poner(); }
+    else { pausadoPorUsuario = true; audio.pause(); }
+  });
+
+  /* los navegadores no permiten sonar solos: se intenta al cargar y, si lo
+     bloquean, arranca con el primer toque en cualquier parte de la página */
+  poner();
+  ["pointerdown", "keydown"].forEach(function(ev){
+    document.addEventListener(ev, function(e){
+      if (pausadoPorUsuario || !audio.paused) return;
+      if (boton.contains(e.target)) return;
+      poner();
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
