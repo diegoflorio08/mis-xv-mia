@@ -338,21 +338,16 @@
   .pie p{font-style:italic;opacity:.85;margin:.4em 0 0}
 
 
-  /* ---------- RAMAS DE CEREZO (recortadas de la tarjeta original) ---------- */
-  .seccion > .rama{
-    position:absolute;
-    width:clamp(180px,62vw,300px);
-    height:auto;
+  /* ---------- JARDÍN DE CEREZO (plantilla original, sin texto) ---------- */
+  .seccion > .jardin{
+    position:absolute !important;
+    inset:0;
     z-index:0;
-    opacity:.95;
     pointer-events:none;
-    mix-blend-mode:multiply;
+    background:url("assets/cerezo.webp") center center / cover no-repeat;
+    opacity:.42;
   }
-  .rama.tl{top:-4px;left:-6px}
-  .rama.tr{top:-4px;right:-6px}
-  .rama.bl{bottom:-4px;left:-6px}
-  .rama.suave{opacity:.62}
-  .pie .rama{mix-blend-mode:normal;filter:brightness(0) invert(1);opacity:.2}
+  .pie .jardin{opacity:.2}
   .frase-final{
     font-family:var(--script);
     font-size:clamp(1.9rem,8.6vw,2.7rem);
@@ -605,7 +600,7 @@
 <!-- 1. PORTADA -->
 <section class="seccion hero">
   <div class="brillos" aria-hidden="true"></div>
-  <img class="rama tl " src="assets/rama-izq.webp" alt="" aria-hidden="true">
+  <div class="jardin" aria-hidden="true"></div>
   <div class="marco reveal">
     <p class="sobre-titulo">Mis quince</p>
     <h1>MIS XV AÑOS</h1>
@@ -621,7 +616,7 @@
 <!-- 2. CONTADOR -->
 <section class="seccion">
   <div class="brillos" aria-hidden="true"></div>
-  <img class="rama tr suave" src="assets/rama-der.webp" alt="" aria-hidden="true">
+  <div class="jardin" aria-hidden="true"></div>
   <div class="reveal">
     <p class="titulo">Falta cada vez menos</p>
     <p class="llego" id="llego">¡Llegó el día!</p>
@@ -640,7 +635,7 @@
 <!-- 3. CUÁNDO Y DÓNDE -->
 <section class="seccion">
   <div class="brillos" aria-hidden="true"></div>
-  <img class="rama tl " src="assets/rama-izq.webp" alt="" aria-hidden="true">
+  <div class="jardin" aria-hidden="true"></div>
   <div class="reveal">
     <p class="titulo">Cuándo y dónde</p>
     <div class="tarjeta">
@@ -670,7 +665,7 @@
 <!-- 4. DRESS CODE -->
 <section class="seccion dress">
   <div class="brillos" aria-hidden="true"></div>
-  <img class="rama tr " src="assets/rama-der.webp" alt="" aria-hidden="true">
+  <div class="jardin" aria-hidden="true"></div>
   <div class="reveal">
     <p class="titulo">Dress code</p>
     <p class="palabra">Elegante</p>
@@ -688,7 +683,7 @@
 <!-- 5. CONFIRMACIÓN DE ASISTENCIA -->
 <section class="seccion">
   <div class="brillos" aria-hidden="true"></div>
-  <img class="rama tr " src="assets/rama-der.webp" alt="" aria-hidden="true">
+  <div class="jardin" aria-hidden="true"></div>
   <div class="reveal formulario">
     <p class="titulo">Confirmá tu asistencia</p>
     <p class="destacado" style="font-size:clamp(1.4rem,6vw,1.9rem)">Me ayuda a organizar<br>todo para esa noche</p>
@@ -728,7 +723,7 @@
 
 <section class="seccion">
   <div class="brillos" aria-hidden="true"></div>
-  <img class="rama tl " src="assets/rama-izq.webp" alt="" aria-hidden="true">
+  <div class="jardin" aria-hidden="true"></div>
   <div class="reveal">
     <p class="titulo">Un detalle</p>
     <p class="frase-final">Festejar juntos es el mejor regalo…</p>
@@ -752,7 +747,7 @@
 <!-- 6. CIERRE -->
 <footer class="seccion pie">
   <div class="brillos" aria-hidden="true"></div>
-  <img class="rama tr suave" src="assets/rama-der.webp" alt="" aria-hidden="true">
+  <div class="jardin" aria-hidden="true"></div>
   <div class="reveal">
     <p class="titulo" style="color:#e9c9d1">Te espero</p>
     <div class="nombre">Mía</div>
