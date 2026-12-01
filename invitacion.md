@@ -63,9 +63,9 @@ Campos: nombre completo, teléfono/WhatsApp, ¿podés asistir? (Sí/No), cantida
 Funciona con link de WhatsApp (`wa.me`): arma el mensaje y lo abre precargado; el invitado toca *Enviar*.
 
 ```
-var WHATSAPP = "5491162661119";   /* número de prueba: el de Dafcom */
+var WHATSAPP = "5491166030361";   /* número que recibe las confirmaciones */
 ```
-Buscar esa línea en `index.html` (bloque `<script>` del final) para cambiar el número final.
+Buscar esa línea en `index.html` (bloque `<script>` del final) para cambiarlo.
 
 ## Música
 
@@ -106,5 +106,5 @@ git reset --hard punto-cero        # volver y descartar cambios posteriores
 
 ## Pendientes
 
-- [ ] Reemplazar el número de prueba `5491162661119` por el número final que recibe las confirmaciones.
+- [x] Número de WhatsApp definitivo cargado: `5491166030361` (2026-12-01).
 - [ ] Decidir si se quiere además copia por mail (Formspree) o envío automático (API de WhatsApp Business, paga).
