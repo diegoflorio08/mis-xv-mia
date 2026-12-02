@@ -136,3 +136,44 @@ git reset --hard punto-cero        # volver y descartar cambios posteriores
 - [ ] Decidir si se quiere además copia por mail (Formspree) o envío automático (API de WhatsApp Business, paga).
 - [ ] Opcional: subir los círculos de color del Dress code de 58 a 64 px para acompañar el texto más grande.
 - [ ] Opcional: borrar los restos `assets/rama-*.png|webp` (602 KB sin uso).
+
+## Bitácora (todo lo de este proyecto se anota acá, no en el diario de SuitESTENSA)
+
+### 2026-12-01 · ajustes de legibilidad y número de confirmaciones
+
+**Contexto:** la invitación ya estaba publicada. Los textos se veían tenues sobre el fondo de flores y el alias era difícil de leer.
+
+1. **Foto compartiendo hoja con el contador** — se intentó mover el retrato a la hoja de "Falta cada vez menos". No servía: 898 px de contenido sobre una pantalla de 757, y al hacerla flexible quedaba de 97–130 px de ancho. **Revertido**: la foto sigue en su hoja (commit `e8e4eb2` es el estado válido).
+2. **Títulos** — se compararon 3 variantes (actual, V1 rosa `#4A2331`, V2 tinta `#3E2E27`) y 4 dorados. Elegido **V1**; descartado el oro puro de la paleta (2,3:1) y el mejor dorado (`#7A5A22`, 5,4:1) por perder el tono romántico. Aplicado a los 6 títulos con peso 500 y tracking `.30em`.
+3. **Botones** — mismo color V1 y peso 500 en `.btn` y en el desplegable *Ver alias y datos*.
+4. **Alias** — se probó sans del sistema (clara, sin ambigüedad `1`/`l`) y también serif en 600. Decisión final: **Cormorant 1,4 rem / 500 + `lining-nums`**, por coherencia con *Mia Florio* y *Mercadopago*; queda anotado que el `1` sigue siendo ambiguo.
+5. **Leyenda del sobre** — de `#5D3F33` a `#4A2331`.
+6. **Dress code** — todo el texto escalado ±20 % en la misma proporción, incluidas las dos líneas chicas; verificado que entra en una pantalla a 390 px.
+7. **WhatsApp** — se cambió tres veces el mismo día: `5491162661119` (prueba) → `5491166030361` → **`5491156323221`** (vigente).
+
+Commits de la sesión:
+
+```
+61591b5 Titulos y botones con color V1, alias en serif legible y Dress code escalado
+7a430b0 Numero de WhatsApp definitivo 5491166030361
+63cae1b Cambia el WhatsApp de confirmaciones a 5491156323221
+236dc3d Documenta los ajustes de legibilidad en invitacion.md
+```
+
+**Método de verificación usado:** render con `chromium --headless` (capturas a 500 px de ancho) y medición de layout desde la propia página con un `<script>` inyectado en una copia temporal (`*_test.html`), que devuelve altos y anchos en un `<pre>` leído con `--dump-dom`. Para simular 390 px se forzó `html{width:390px}`, porque el headless no baja de 500 px de ancho de ventana.
+
+Capturas de referencia en `~/Descargas/`: `comparacion_titulos.png`, `comparacion_titulos_dorado.png`, `alias_fuentes.png`, `alias_pesos.png`, `alias_serif_B.png`, `botones_titulos.png`, `dress_code.png`.
+
+### 2026-12-02 · segunda URL (Netlify) sin el nombre de usuario
+
+**Motivo:** el link de GitHub Pages arranca con `diegoflorio08`, y se quería una URL neutra para mandar por WhatsApp.
+
+**Sitio nuevo (principal):** `https://invitacionfiesta-xv-mia.netlify.app`
+- Publicado con **Netlify Drop** (arrastrar carpeta / zip), sin repo conectado → se actualiza a mano desde **Deploys → Drop new files**.
+- El `og:image` del `index.html` apunta a esta URL (absoluta), así que la vista previa de WhatsApp usa el `og.jpg` de Netlify.
+- **Trampa encontrada:** el sitio de Drop quedó con *"protected by Netlify team login"* (HTTP **401** con redirect a `app.netlify.com/edge-access`). Se resolvió dejando el acceso en **Public** (Access & security / reclamar el sitio). Verificar siempre con `curl -o /dev/null -w "%{http_code}"` → tiene que dar **200**.
+- El nombre random que asigna Drop deja de existir al cambiarlo: no hay redirect.
+
+**Sitio viejo (respaldo):** `https://diegoflorio08.github.io/mis-xv-mia/` — se mantiene arriba como espejo.
+
+**Paquete de deploy:** carpeta con `index.html` en la raíz + `assets/` + `og.jpg` (~6 MB). Se generó en `/tmp/opencode/xv-mia-deploy/` y `/tmp/opencode/xv-mia-netlify.zip` (temporal: si se borra, se reconstruye copiando esos 3 ítems del repo).
