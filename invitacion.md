@@ -2,11 +2,12 @@
 
 Proyecto personal de Dafcom (no relacionado con SuitESTENSA).
 
-- **Link para compartir:** https://diegoflorio08.github.io/mis-xv-mia/
+- **Link para compartir (principal):** https://invitacionfiesta-xv-mia.netlify.app — Netlify, sin el nombre de usuario
+- **Link alternativo:** https://diegoflorio08.github.io/mis-xv-mia/ (GitHub Pages, rama `main`)
 - **Repo:** https://github.com/diegoflorio08/mis-xv-mia (público)
 - **Carpeta local:** `~/Documentos/fiesta15/` (es el repo git)
-- **Hosting:** GitHub Pages, rama `main`, raíz del repo
-- **Publicado:** 2026-12-01 · última actualización de contenido: 2026-12-01 (ver `git log`)
+- **Hosting:** Netlify Drop como principal; GitHub Pages queda como respaldo
+- **Publicado:** 2026-12-01 · última actualización de contenido: 2026-12-02 (ver `git log` y el historial al final)
 
 ## Evento
 
